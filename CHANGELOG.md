@@ -26,6 +26,7 @@ All notable changes to the LightSpeed Tour Operator prototype are documented in 
 - **Reports Cleanup** — Archived 2 fully resolved reports (inline-styles-audit: 100% compliant, light-dark-mode-audit: all findings fixed). Verified 3 active reports are within 7-day window with open findings.
 
 ### Changed
+- **Dependencies (2026-12-19):** Grouped minor/patch updates for 26 `@radix-ui/*` packages and `react-responsive-masonry` 2.9.0 → 2.9.1. `npm run build` passes and `npm audit` reports 0 vulnerabilities.
 - **Dependencies (2026-12-18):** Bumped `vite` 6.3.5 → 6.4.6 (fixes critical advisories) and `tailwindcss` / `@tailwindcss/vite` 4.1.12 → 4.3.5 (the newer `@tailwindcss/oxide` no longer depends on the vulnerable `tar`). `npm audit` now reports 0 vulnerabilities. Added `package-lock.json`, `.gitignore`, a minimal Dependabot config and a `Build` CI workflow.
 - **Full Audit (17 sub-triggers) — 2026-03-18:** Ran all audit sub-triggers. Overall grade: A- (15/17 audits pass). Created comprehensive report `/reports/2026-03/2026-03-18-full-audit.md`. Added 54 new tasks to Phase 6 in task list.
 - **Icon Strategy — 2026-03-18:** `@phosphor-icons/react` is now the approved default icon library. `lucide-react` is legacy, being phased out. Both packages coexist during migration. Updated Guidelines.md, cleanup.md, continue.md, and task list.
