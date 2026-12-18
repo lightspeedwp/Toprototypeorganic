@@ -18,7 +18,7 @@ import {
   Desktop,
   Monitor,
   ArrowsOutSimple,
-  BrowsersOutline,
+  Browsers,
   Hand,
   ArrowsHorizontal,
   ArrowsVertical,
@@ -209,7 +209,7 @@ export default function BreakpointDebugger() {
 
             <div className="wp-devtool__viewport-card">
               <div className="wp-devtool__viewport-icon">
-                <BrowsersOutline className="w-5 h-5" />
+                <Browsers className="w-5 h-5" />
               </div>
               <div className="wp-devtool__viewport-meta">
                 <span className="wp-devtool__viewport-value">{viewport.orientation}</span>

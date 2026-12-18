@@ -26,6 +26,7 @@ All notable changes to the LightSpeed Tour Operator prototype are documented in 
 - **Reports Cleanup** — Archived 2 fully resolved reports (inline-styles-audit: 100% compliant, light-dark-mode-audit: all findings fixed). Verified 3 active reports are within 7-day window with open findings.
 
 ### Changed
+- **Dependencies (2026-12-18):** Bumped `vite` 6.3.5 → 6.4.6 (fixes critical advisories) and `tailwindcss` / `@tailwindcss/vite` 4.1.12 → 4.3.5 (the newer `@tailwindcss/oxide` no longer depends on the vulnerable `tar`). `npm audit` now reports 0 vulnerabilities. Added `package-lock.json`, `.gitignore`, a minimal Dependabot config and a `Build` CI workflow.
 - **Full Audit (17 sub-triggers) — 2026-03-18:** Ran all audit sub-triggers. Overall grade: A- (15/17 audits pass). Created comprehensive report `/reports/2026-03/2026-03-18-full-audit.md`. Added 54 new tasks to Phase 6 in task list.
 - **Icon Strategy — 2026-03-18:** `@phosphor-icons/react` is now the approved default icon library. `lucide-react` is legacy, being phased out. Both packages coexist during migration. Updated Guidelines.md, cleanup.md, continue.md, and task list.
 - **Prompt System Expansion — 2026-03-18:** Added 5 new trigger words across 2 new categories: `audit phosphor` v2.0, `migrate phosphor`, `audit header`, `audit footer`, `audit hero`. Updated `audit` orchestrator from 17 to 22 sub-audits (added `audit phosphor`, `audit header`, `audit footer`, `audit hero`, `audit routes`). Eliminated all circular references across prompts — enforced strict one-way reference hierarchy (prompts → guidelines, orchestrators → sub-prompts). Added `Guideline References (Read-Only)` sections to all new prompts. Updated `cleanup.md` v4.0 and `continue.md` v4.0 with guideline refs and Phosphor icon awareness. Total trigger words: **40** (39 unique + 1 combo).
@@ -33,6 +34,7 @@ All notable changes to the LightSpeed Tour Operator prototype are documented in 
 - **Root Cleanup — 2026-03-18:** Deleted orphaned Storybook config files (`main.ts`, `preview.ts`) from root directory.
 
 ### Fixed
+- **Build break (2026-12-18):** `src/app/pages/dev-tools/BreakpointDebugger.tsx` imported `BrowsersOutline`, which `@phosphor-icons/react` no longer exports; switched to the exported `Browsers` icon. `npm run build` passes again.
 - **Mega-menu desktop-first query** - Refactored `mega-menu.css` from `@media (max-width: 1024px) { display: none }` to mobile-first pattern: base `display: none` + `@media (min-width: 1025px) { display: block }`. Resolves Contract D violation.
 - **MODERN-TYPOGRAPHY.md doc drift** - Added missing `--text-2xs` token (micro: 10px→12px) to body scale, responsive table, fluid utility classes, and migration section. Fixed Caveat/Shadows Into Light font fallback stacks to match `theme-base.css` exactly.
 - **Organic dark mode backgrounds** - Fixed CSS selector specificity issue
